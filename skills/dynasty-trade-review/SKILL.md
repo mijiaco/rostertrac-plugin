@@ -29,9 +29,11 @@ host site.
   - **give** is what the user sends; **receive** is what they get. Confirm the direction
     if it's unclear.
   - Picks use labels like `"2027 Round 1 Pick 5"` with `kind: "pick"`. If the user gave
-    no slot, use `"2027 Round 1"`. Future-year picks are valued by round, so the slot
-    only changes the value for the current draft year. Don't present slot differences
-    in a future year as value differences.
+    no slot, use `"2027 Round 1"`.
+  - For every pick in the trade, ask the user for the pick number (e.g. "1.05" or
+    "pick 5 of the 1st"). If they don't know it, ask where the original owner is likely to
+    finish; the worst team picks first. If they still can't say, assume the middle of the
+    round and say that you did. The pick number feeds the adjustment in step 2.
 
 ## 2. Value it
 
@@ -43,6 +45,26 @@ host site.
     is give minus receive, so a negative delta is good for the user.
   - If any asset has `matched: false`, or `unknownCount` is above 0, something wasn't
     valued. Name the asset and ask the user to clarify before giving a verdict.
+- **Adjust pick values for slot.** RosterTrac currently values future-year picks by round
+  only, so 1.01 and 1.12 come back the same. Until the site handles slots, slide each pick
+  between its round's value and the next round's value:
+  1. For each round that appears in the trade, call `trade_value` once with `give` as
+     `"YYYY Round r"` and `receive` as `"YYYY Round r+1"` (both `kind: "pick"`, same
+     year). Read **R** (round r's value) and **N** (round r+1's value) from the result.
+  2. With **T** teams (`scoring.numTeams` from `my_leagues_and_teams`) and slot **s**,
+     the adjusted value is `R - (s - 1) / (T - 1) * (R - N)`. Pick 1 is worth the full
+     round value, and the last pick in the round is worth about the next round's value.
+     Example, 12 teams, R = 6000, N = 4000: pick 1.01 = 6000, 1.06 ≈ 5091,
+     1.12 = 4000.
+  3. Skip the adjustment when the tool already priced the slot, i.e. the slotted
+     label's value differs from the plain `"YYYY Round r"` value (this happens in the
+     current draft year). Also skip it when the round r+1 pick comes back unmatched;
+     keep the tool's value in either case.
+  4. Rebuild each side's total: the tool's total, minus the tool's pick values, plus the
+     adjusted pick values. Decide who the trade favors from these adjusted totals.
+  5. When you show the numbers, label them "pick values adjusted for slot" and show both
+     the tool's figure and the adjusted figure for each pick, so the user can see what
+     changed.
 - In a contract league, also call `my_league_contracts`. It returns `salarySpent` and,
   when the host shares them, `salaryCap` and `capRoom`. Cap after the trade is
   current room + outgoing salaries - incoming salaries. If the cap is `null`, report
