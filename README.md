@@ -40,6 +40,11 @@ You need a RosterTrac account with at least one synced league. The first time a 
 - "I'm being offered a 2027 1st and Jaylen Waddle for Ja'Marr Chase in Moneyball Heroes. Should I do it?"
 - "How much cap room do I have, and who's on my books for 2027?"
 
+## Network endpoints and credentials
+
+- **Network:** the plugin connects to one endpoint, `https://www.rostertrac.com/api/mcp` (remote MCP over Streamable HTTP). It ships no scripts, hooks, binaries or local servers.
+- **Credentials:** none are stored in the plugin. The first time a tool runs, your app opens RosterTrac's OAuth sign-in and keeps the resulting token. Every tool is read-only and limited to your own leagues.
+
 ## Privacy and support
 
 RosterTrac only reads the signed-in member's own leagues, and every tool is read-only. Privacy policy: https://www.rostertrac.com/privacy. Support: contact@rostertrac.com.
