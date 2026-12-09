@@ -3,15 +3,27 @@
   "displayName": "RosterTrac",
   "version": "1.0.0",
   "description": "Your fantasy football leagues in your AI assistant: live lineups, start/sit help, dynasty trade values, contracts and cap room, rankings, and player news.",
-  "author": { "name": "Mijiaco LLC", "email": "contact@rostertrac.com" },
+  "author": {
+    "name": "Mijiaco LLC",
+    "email": "contact@rostertrac.com"
+  },
   "publisher": "Mijiaco LLC",
   "homepage": "https://www.rostertrac.com/ai",
   "repository": "https://github.com/mijiaco/rostertrac-plugin",
   "license": "MIT",
-  "logo": "assets/logo.png",
-  "keywords": ["rostertrac", "rostertrac fantasy football", "rostertrac dynasty"],
+  "logo": "https://raw.githubusercontent.com/mijiaco/rostertrac-plugin/main/assets/logo.png",
+  "keywords": [
+    "rostertrac",
+    "rostertrac fantasy football",
+    "rostertrac dynasty"
+  ],
   "category": "productivity",
-  "tags": ["fantasy-football", "dynasty", "idp", "mcp"],
+  "tags": [
+    "fantasy-football",
+    "dynasty",
+    "idp",
+    "mcp"
+  ],
   "mcpServers": "./.mcp.json",
   "skills": "./skills/"
 }

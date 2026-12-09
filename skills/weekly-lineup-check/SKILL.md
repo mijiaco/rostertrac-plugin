@@ -1,12 +1,6 @@
 ---
 name: weekly-lineup-check
-description: >-
-  Check this week's fantasy football lineups through RosterTrac: find injured, out, or
-  on-bye starters and empty slots, compare them with bench options using league-scored
-  projections, snap share, and news, and recommend start/sit swaps. Use when the user
-  asks to check, review, or set their lineup, asks who to start or sit this week, asks
-  "am I good for this week", or names a RosterTrac, MyFantasyLeague (MFL), Sleeper,
-  ESPN, or Fantrax team. Covers offense and IDP.
+description: "Check this week's fantasy football lineups through RosterTrac: find injured, out, or on-bye starters and empty slots, compare them with bench options using league-scored projections, snap share, and news, and recommend start/sit swaps. Use when the user asks to check, review, or set their lineup, asks who to start or sit this week, asks 'am I good for this week', or names a RosterTrac, MyFantasyLeague (MFL), Sleeper, ESPN, or Fantrax team. Covers offense and IDP."
 ---
 
 # Weekly lineup check

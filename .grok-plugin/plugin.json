@@ -2,10 +2,17 @@
   "name": "rostertrac",
   "version": "1.0.0",
   "description": "RosterTrac fantasy football for Grok via the hosted RosterTrac MCP server at rostertrac.com. Check lineups and start/sit calls, review dynasty trades with league-scored values, see fantasy contracts and cap room, rankings, and player news for MFL, Sleeper, ESPN, and Fantrax leagues. Sign in with your RosterTrac account on first connect.",
-  "author": { "name": "Mijiaco LLC", "url": "https://www.rostertrac.com" },
+  "author": {
+    "name": "Mijiaco LLC",
+    "url": "https://www.rostertrac.com"
+  },
   "homepage": "https://www.rostertrac.com/ai",
   "repository": "https://github.com/mijiaco/rostertrac-plugin",
   "license": "MIT",
-  "keywords": ["rostertrac", "rostertrac fantasy football", "rostertrac dynasty"],
-  "logo": "assets/logo.png"
+  "keywords": [
+    "rostertrac",
+    "rostertrac fantasy football",
+    "rostertrac dynasty"
+  ],
+  "logo": "https://raw.githubusercontent.com/mijiaco/rostertrac-plugin/main/assets/logo.png"
 }

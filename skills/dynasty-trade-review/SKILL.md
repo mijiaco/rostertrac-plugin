@@ -1,12 +1,6 @@
 ---
 name: dynasty-trade-review
-description: >-
-  Review a proposed fantasy football trade through RosterTrac: dynasty value for both
-  sides in that league's scoring, fantasy salary and cap impact for contract leagues,
-  roster fit, and player news, ending in a clear verdict. Use when the user asks
-  "should I do this trade", "is this fair", "who wins this trade", to evaluate an offer,
-  or to compare trade packages in a RosterTrac, MyFantasyLeague (MFL), Sleeper, ESPN, or
-  Fantrax dynasty, keeper, salary-cap, or IDP league. Handles players and draft picks.
+description: "Review a proposed fantasy football trade through RosterTrac: dynasty value for both sides in that league's scoring, fantasy salary and cap impact for contract leagues, roster fit, and player news, ending in a clear verdict. Use when the user asks 'should I do this trade', 'is this fair', 'who wins this trade', to evaluate an offer, or to compare trade packages in a RosterTrac, MyFantasyLeague (MFL), Sleeper, ESPN, or Fantrax dynasty, keeper, salary-cap, or IDP league. Handles players and draft picks."
 ---
 
 # Dynasty trade review
