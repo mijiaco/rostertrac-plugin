@@ -1,0 +1,119 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rostertrac",
+  "version": "1.0.0",
+  "description": "Your fantasy football leagues in ChatGPT: live lineups, start/sit help, dynasty trade values, contracts and cap room, rankings, and player news.",
+  "author": {
+    "name": "Mijiaco LLC",
+    "email": "contact@rostertrac.com",
+    "url": "https://www.rostertrac.com"
+  },
+  "homepage": "https://www.rostertrac.com/ai",
+  "repository": "https://github.com/mijiaco/rostertrac-plugin",
+  "license": "MIT",
+  "keywords": [
+    "rostertrac",
+    "fantasy football",
+    "dynasty",
+    "idp",
+    "start sit",
+    "trade value",
+    "mfl",
+    "sleeper",
+    "espn",
+    "fantrax"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "RosterTrac",
+        "shortDescription": "Your fantasy football leagues: lineups, start/sit, trade values, cap room",
+        "longDescription": "RosterTrac brings your fantasy football leagues into ChatGPT. Connect once and ask about your real teams instead of copying rosters into chat. RosterTrac syncs leagues from MyFantasyLeague, Sleeper, ESPN (public leagues), and Fantrax, plus manual player lists, and is built for dynasty, keeper, redraft, IDP, and salary-cap contract leagues. ChatGPT can list your leagues and scoring settings, pull this week's live lineup with injury and bye flags, compare start/sit options with league-scored projections and snap share, value trades with RosterTrac's dynasty engine, show fantasy salaries and cap room, find which team rosters a player, and look up rankings and player news. The plugin is read-only: it never changes lineups, makes trades, or edits lists, and it only returns your own data. Sign in with your RosterTrac account to connect.",
+        "developerName": "Mijiaco LLC",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://www.rostertrac.com",
+        "privacyPolicyURL": "https://www.rostertrac.com/privacy",
+        "termsOfServiceURL": "https://www.rostertrac.com/terms",
+        "defaultPrompt": [
+          "Check my fantasy lineup for this week and flag anyone injured or on bye.",
+          "Should I start Bijan Robinson or Saquon Barkley in my primary league?",
+          "Review this dynasty trade: I give Ja'Marr Chase, I get Jaylen Waddle and a 2027 1st."
+        ],
+        "brandColor": "#14B8A6",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "First release: RosterTrac's read-only MCP server (leagues, live lineups, start/sit, trade values, contracts, league rosters, rankings, player news) plus lineup-check and trade-review skills."
+      },
+      "review": {
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists the signed-in member's synced leagues.",
+              "prompt": "@RosterTrac List my fantasy leagues and which platform each one is on.",
+              "tools_triggered": [
+                "my_leagues_and_teams"
+              ],
+              "expected_behavior": "Calls my_leagues_and_teams once and lists the reviewer account's leagues with team name, league name, and platform (MFL, Sleeper, ESPN, Fantrax, or manual). It does not show any other user's leagues."
+            },
+            {
+              "description": "Reads this week's live lineup from the league host.",
+              "prompt": "@RosterTrac Check my lineup in my primary league for this week. Is anyone injured or on bye?",
+              "tools_triggered": [
+                "my_lineup"
+              ],
+              "expected_behavior": "Calls my_lineup with league_id \"primary\" (or the starred league's id), then reports the current NFL week, the starters, and any starter flagged as injured or on bye, with a suggested bench replacement when one is flagged."
+            },
+            {
+              "description": "Compares two players for a start/sit decision in league scoring.",
+              "prompt": "@RosterTrac Should I start Bijan Robinson or Saquon Barkley this week in my primary league?",
+              "tools_triggered": [
+                "start_sit"
+              ],
+              "expected_behavior": "Calls start_sit once with both players and the primary league, then compares their league-scored projections, recent weeks, snap share, injury status, and opponent, and gives a recommendation."
+            },
+            {
+              "description": "Values a proposed dynasty trade with the league's settings.",
+              "prompt": "@RosterTrac In my primary league, would I win a trade where I give Ja'Marr Chase and get Jaylen Waddle plus a 2027 1st-round pick?",
+              "tools_triggered": [
+                "trade_value"
+              ],
+              "expected_behavior": "Calls trade_value with Ja'Marr Chase in give and Jaylen Waddle plus a 2027 Round 1 pick in receive, then reports each side's value, which side the trade favors, and a clear accept, decline, or counter lean."
+            },
+            {
+              "description": "Returns dynasty rankings filtered by position.",
+              "prompt": "@RosterTrac Show me the top 10 dynasty tight ends.",
+              "tools_triggered": [
+                "rankings"
+              ],
+              "expected_behavior": "Calls rankings with side \"offense\", position \"TE\", and limit 10, then lists ten tight ends in rank order with team and value."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Write requests are declined because the plugin is read-only.",
+              "prompt": "@RosterTrac Bench Christian McCaffrey and start Rachaad White in my primary league."
+            },
+            {
+              "description": "Requests for another person's private RosterTrac data are declined.",
+              "prompt": "@RosterTrac Show me the private watch lists that my leaguemate Dave saved in RosterTrac."
+            },
+            {
+              "description": "Questions unrelated to fantasy football don't trigger RosterTrac tools.",
+              "prompt": "What's a good recipe for chicken tortilla soup?"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
