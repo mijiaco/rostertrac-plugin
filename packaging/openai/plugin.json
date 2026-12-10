@@ -47,9 +47,7 @@
         "logo": "./assets/logo.png"
       },
       "publication": {
-        "countries": [
-          "US"
-        ],
+        "countries": [],
         "release_notes": "First release: RosterTrac's read-only MCP server (leagues, live lineups, start/sit, trade values, contracts, league rosters, rankings, player news) plus lineup-check and trade-review skills."
       },
       "review": {
