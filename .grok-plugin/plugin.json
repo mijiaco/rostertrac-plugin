@@ -1,6 +1,6 @@
 {
   "name": "rostertrac",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "RosterTrac fantasy football for Grok via the hosted RosterTrac MCP server at rostertrac.com. Check lineups and start/sit calls, review dynasty trades with league-scored values, see fantasy contracts and cap room, rankings, and player news for MFL, Sleeper, ESPN, and Fantrax leagues. Sign in with your RosterTrac account on first connect.",
   "author": {
     "name": "Mijiaco LLC",
