@@ -52,3 +52,5 @@ RosterTrac only reads the signed-in member's own leagues, and every tool is read
 ## License
 
 MIT © Mijiaco LLC
+
+Full tool reference (inputs, outputs, read/write classes, errors, rate limits): [TOOLS.md](TOOLS.md).
