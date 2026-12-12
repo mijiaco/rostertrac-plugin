@@ -12,7 +12,7 @@ messages. No tool is a write or a sensitive write.
 | Transport | Streamable HTTP (MCP) |
 | Authentication | OAuth 2.1 with PKCE. Authorization server: `https://clerk.rostertrac.com` (authorize `/oauth/authorize`, token `/oauth/token`, userinfo `/oauth/userinfo`). Discovery: `https://www.rostertrac.com/.well-known/oauth-protected-resource` |
 | Scopes | `openid profile email offline_access` |
-| Account requirement | A RosterTrac account on Roster Pro or Roster Power, with at least one league synced from MyFantasyLeague, Sleeper, ESPN (public leagues) or Fantrax, or a manual player list |
+| Account requirement | A RosterTrac account on Roster Power, with at least one league synced from MyFantasyLeague, Sleeper, ESPN (public leagues) or Fantrax, or a manual player list |
 | Regions | No regional restrictions. Data covers the NFL. |
 | User guide | https://www.rostertrac.com/ai |
 
@@ -58,7 +58,7 @@ conversation itself.
 | Case | HTTP / result | Message |
 |---|---|---|
 | Missing or expired token | 401 with `WWW-Authenticate` pointing to the resource metadata | Sign in again |
-| Account not on a plan that includes AI assistants | Tool error | "This RosterTrac tool isn't included in your current plan…", with `plan_required` and an informational plans link |
+| Account not on Roster Power | Tool error | "This RosterTrac tool isn't included in your current plan…", with `plan_required` and an informational plans link |
 | Rate limited | 429, `Retry-After: 60` | "Rate limited. Try again in a minute." |
 | League not found or ambiguous | Tool error | Says no league matched, or lists the member's matching teams in `choices` |
 | Private ESPN league | Result with `needsAuth` | The league is private on ESPN, so live data isn't available |
