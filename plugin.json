@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rostertrac",
+  "version": "1.0.2",
+  "description": "Your fantasy football leagues in your AI assistant: live lineups, start/sit help, dynasty trade values, contracts and cap room, rankings, and player news.",
+  "author": {
+    "name": "Mijiaco LLC",
+    "email": "contact@rostertrac.com",
+    "url": "https://www.rostertrac.com"
+  },
+  "homepage": "https://www.rostertrac.com/ai",
+  "repository": "https://github.com/mijiaco/rostertrac-plugin",
+  "license": "MIT",
+  "keywords": ["rostertrac", "fantasy football", "dynasty", "idp", "start sit", "trade value", "mfl", "sleeper", "espn", "fantrax"]
+}

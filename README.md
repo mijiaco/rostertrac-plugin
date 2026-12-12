@@ -29,9 +29,10 @@ Setup steps for every supported app are at **[rostertrac.com/ai](https://www.ros
 - **Claude / Claude Code:** add RosterTrac from the Claude directory, or install this plugin.
 - **Cursor and Grok Bot:** install RosterTrac from the plugin marketplace, then connect your account when asked.
 - **Grok Build:** run `/plugin` and search for "rostertrac".
+- **Hermes Agent:** `hermes plugins install rostertrac`, then `hermes plugins enable rostertrac`. The root `plugin.json` + `mcp.json` + `skills/` form a Portable Agent Plugins v1 package; Hermes opens RosterTrac's sign-in in your browser the first time a tool runs.
 - **Any MCP client:** add `https://www.rostertrac.com/api/mcp` as a remote (Streamable HTTP) server with OAuth.
 
-You need a RosterTrac account with at least one synced league. The first time a tool runs, you sign in and approve access.
+You need a RosterTrac account on Roster Power with at least one synced league. The first time a tool runs, you sign in and approve access.
 
 ## Example prompts
 
@@ -43,7 +44,7 @@ You need a RosterTrac account with at least one synced league. The first time a 
 ## Network endpoints and credentials
 
 - **Network:** the plugin connects to one endpoint, `https://www.rostertrac.com/api/mcp` (remote MCP over Streamable HTTP). It ships no scripts, hooks, binaries or local servers.
-- **Credentials:** none are stored in the plugin. The first time a tool runs, your app opens RosterTrac's OAuth sign-in and keeps the resulting token. Every tool is read-only and limited to your own leagues.
+- **Credentials:** none are stored in the plugin. The first time a tool runs, your app opens RosterTrac's OAuth sign-in and keeps and refreshes the resulting token (in Hermes, under its own MCP token store). No telemetry, background process or self-update code. Every tool is read-only and limited to your own leagues.
 
 ## Privacy and support
 
